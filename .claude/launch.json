@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "patel",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3820,
+      "cwd": "C:/Users/Sreeraj H/projects/freelance projects/patel-clinic"
+    }
+  ]
+}

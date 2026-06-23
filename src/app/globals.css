@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal: #14564f;
+  --teal-d: #0e3f39;
+  --vital: #3aa68b;
+  --vital-d: #2e8770;
+  --sand: #f2ebdd;
+  --sand-d: #e7dcc7;
+  --paper: #fcfaf5;
+  --ember: #d9663b;
+  --graphite: #2b2f2e;
+  --line: #ded6c5;
+  --muted: #6b7370;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  background: var(--paper);
+}
+
+::selection {
+  background: var(--teal);
+  color: #fff;
+}
+
+:where(a, button, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--vital);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-vital-d;
+  }
+  .h-display {
+    @apply font-display tracking-tight;
+  }
+  .btn-ember {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember px-6 py-3.5
+      font-body text-[0.96rem] font-semibold tracking-tight text-white
+      shadow-[0_14px_30px_-12px_rgba(217,102,59,0.55)]
+      transition-all duration-300 hover:bg-ember-d hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-teal/30
+      bg-white/70 px-6 py-3.5 font-body text-[0.96rem] font-semibold tracking-tight text-teal
+      transition-all duration-300 hover:border-teal hover:bg-white;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/35
+      px-6 py-3.5 font-body text-[0.96rem] font-semibold tracking-tight text-white
+      transition-all duration-300 hover:border-white hover:bg-white/10;
+  }
+  .mono-label {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted;
+  }
+  .hair {
+    @apply border-t border-line;
+  }
+}
+
+/* "skip the wait" priority dot */
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--ember);
+  flex-shrink: 0;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: var(--ember);
+  opacity: 0.5;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+/* Vitals ring draw-in */
+.ring-track {
+  stroke: var(--sand-d);
+}
+.ring-fill {
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pulse-dot::after,
+  .animate-breathe {
+    animation: none !important;
+  }
+}
